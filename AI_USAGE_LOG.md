@@ -1,3 +1,4 @@
+# Day 1 
 
 # AI Usage Log
 
@@ -7,7 +8,7 @@ AI-Based Textile Waste Recycling Exchange Platform
 ## Student Information
 - Student Name: Sumeet Chichkhede
 - Department: Information Technology
-- Semester: Sixth Semester
+- Semester: Sixth Semester 
 
 ## AI Usage Records
 
@@ -23,3 +24,35 @@ AI-Based Textile Waste Recycling Exchange Platform
 AI tools are being used as assistance for planning, learning, documentation, and development guidance. The student is responsible for understanding, reviewing, testing, and implementing the project.
 
 This log will be updated throughout the project development process.
+
+## Day 2 – Requirements Analysis and Database Design
+
+Date: 2 December 2026
+
+**AI Assistance Used:**
+
+1. Guidance for preparing Software Requirements Specification (SRS).
+2. Explanation of functional and non-functional requirements.
+3. Guidance for designing the MySQL database structure.
+4. Explanation of Primary Keys, Foreign Keys, and table relationships.
+5. Assistance in planning five database tables:
+   - users
+   - textile_listings
+   - listing_images
+   - recycler_profiles
+   - offers
+6. Guidance for generating and verifying the EER diagram using MySQL Workbench.
+7. Assistance in preparing database design and API specification documentation.
+
+**My Work:**
+
+1. Created the MySQL database `textile_recycling_db`.
+2. Created all five database tables using MySQL Workbench.
+3. Verified table structures and foreign key relationships.
+4. Generated and saved the EER diagram.
+5. Created SRS.md, DATABASE_DESIGN.md, and API_SPECIFICATION.md.
+6. Reviewed and saved the project documentation.
+
+**AI Contribution:** Planning guidance, explanations, and documentation assistance.
+
+**Student Contribution:** Database implementation, verification, project decisions, and documentation review.
