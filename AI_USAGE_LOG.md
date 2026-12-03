@@ -55,4 +55,30 @@ Date: 2 December 2026
 
 **AI Contribution:** Planning guidance, explanations, and documentation assistance.
 
-**Student Contribution:** Database implementation, verification, project decisions, and documentation review.
+**Student Contribution:** Database implementation, verification, project decisions, and documentatio
+
+
+
+## Day 3 – Backend Development and API Implementation
+
+**Date:** 3 December 2026
+
+### Student Work Performed
+1. Set up the backend project using Node.js, Express.js and TypeScript.
+2. Connected the backend application to the MySQL database using Prisma ORM.
+3. Implemented User Registration API with input validation and secure password hashing using bcrypt.
+4. Implemented User Login API with email and password verification and JWT token generation.
+5. Created authentication middleware to verify JWT tokens and protect secured API routes.
+6. Implemented role-based access control to allow only factory users to create and manage textile waste listings.
+7. Developed Textile Waste Listing APIs to create, view, update and delete textile waste records.
+8. Implemented ownership verification to ensure users can update or delete only their own listings.
+9. Tested registration, login and listing APIs using Postman, including valid requests, invalid inputs, duplicate registration and unauthorized access.
+10. Verified database connectivity and confirmed that API operations correctly interact with MySQL tables.
+11. Organized backend files into controllers, routes, middleware and database configuration folders.
+
+### AI Assistance Used
+AI was used as a learning and development assistant to understand backend concepts, get coding guidance, troubleshoot errors, improve API security and validation, and learn how to test APIs using Postman. The student reviewed, implemented, tested and verified the code and functionality.
+
+### Day 3 Outcome
+Successfully implemented and tested the User Management and Textile Waste Listing modules with database connectivity, JWT authentication, role-based access control and CRUD operations.
+

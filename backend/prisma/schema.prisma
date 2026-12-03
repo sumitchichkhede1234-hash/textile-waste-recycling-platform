@@ -1,0 +1,95 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../generated/prisma"
+  moduleFormat        = "cjs"
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model listing_images {
+  id               Int              @id @default(autoincrement())
+  listing_id       Int
+  image_url        String           @db.VarChar(500)
+  uploaded_at      DateTime?        @default(now()) @db.Timestamp(0)
+  textile_listings textile_listings @relation(fields: [listing_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "listing_images_ibfk_1")
+
+  @@index([listing_id], map: "listing_id")
+}
+
+model offers {
+  id               Int              @id @default(autoincrement())
+  listing_id       Int
+  buyer_id         Int
+  offered_price    Decimal          @db.Decimal(10, 2)
+  message          String?          @db.Text
+  status           offers_status?   @default(pending)
+  created_at       DateTime?        @default(now()) @db.Timestamp(0)
+  textile_listings textile_listings @relation(fields: [listing_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "offers_ibfk_1")
+  users            users            @relation(fields: [buyer_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "offers_ibfk_2")
+
+  @@index([buyer_id], map: "buyer_id")
+  @@index([listing_id], map: "listing_id")
+}
+
+model recycler_profiles {
+  id                  Int       @id @default(autoincrement())
+  user_id             Int       @unique(map: "user_id")
+  accepted_categories String?   @db.Text
+  location            String    @db.VarChar(150)
+  capacity            Decimal?  @db.Decimal(10, 2)
+  created_at          DateTime? @default(now()) @db.Timestamp(0)
+  users               users     @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "recycler_profiles_ibfk_1")
+}
+
+model textile_listings {
+  id             Int                      @id @default(autoincrement())
+  user_id        Int
+  title          String                   @db.VarChar(150)
+  description    String?                  @db.Text
+  category       String                   @db.VarChar(100)
+  quantity       Decimal                  @db.Decimal(10, 2)
+  unit           String                   @db.VarChar(20)
+  location       String                   @db.VarChar(150)
+  expected_price Decimal?                 @db.Decimal(10, 2)
+  status         textile_listings_status? @default(available)
+  created_at     DateTime?                @default(now()) @db.Timestamp(0)
+  listing_images listing_images[]
+  offers         offers[]
+  users          users                    @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "textile_listings_ibfk_1")
+
+  @@index([user_id], map: "user_id")
+}
+
+model users {
+  id                Int                @id @default(autoincrement())
+  name              String             @db.VarChar(100)
+  email             String             @unique(map: "email") @db.VarChar(150)
+  password          String             @db.VarChar(255)
+  role              users_role
+  phone             String?            @db.VarChar(20)
+  created_at        DateTime?          @default(now()) @db.Timestamp(0)
+  offers            offers[]
+  recycler_profiles recycler_profiles?
+  textile_listings  textile_listings[]
+}
+
+enum users_role {
+  factory
+  recycler
+  buyer
+}
+
+enum offers_status {
+  pending
+  accepted
+  rejected
+}
+
+enum textile_listings_status {
+  available
+  reserved
+  exchanged
+}
