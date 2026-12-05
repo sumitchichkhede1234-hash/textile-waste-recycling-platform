@@ -124,4 +124,50 @@ Gemini Vision textile analysis and recycler matching functionalities were implem
 
 **Status:** Completed
 
+# AI Usage Log – Day 5
+
+**Project:** TextileLoop AI – AI-Based Textile Waste Recycling Exchange Platform
+
+**Day:** 5
+
+## AI Tool Used
+ChatGPT
+
+## Objective
+To assist in completing Module 5, exchange and offer management functionalities, remaining API development, backend integration and mid-point project review documentation.
+
+## AI-Assisted Activities
+
+1. Received guidance on textile waste exchange and offer management workflows.
+2. Used AI assistance to understand recycler offer submission and factory-side offer management.
+3. Received guidance for factory dashboard functionality and offer status handling.
+4. Used AI assistance for backend integration and API testing workflow.
+5. Received guidance for reviewing project progress and organizing GitHub commits.
+6. Prepared Day 5 activity report and updated AI Usage Log.
+
+## Sample AI Prompts
+
+- "Help me implement textile waste exchange and offer management APIs using Node.js, Express, TypeScript, Prisma and MySQL."
+- "Explain recycler offer submission and factory offer acceptance workflows."
+- "Help me develop factory dashboard functionality for managing recycler offers."
+- "Help me test backend API functionality using Postman."
+- "Prepare a Day 5 mid-point progress report and AI Usage Log for my college project."
+
+## AI Output / Assistance Received
+
+- Exchange and offer management workflow suggestions.
+- API implementation guidance.
+- Factory dashboard functionality planning.
+- Backend integration and testing guidance.
+- Mid-point review and project documentation assistance.
+
+## Student Verification
+
+The implemented backend functionalities and API responses were tested and verified according to project requirements. AI-generated suggestions were reviewed and adapted to the existing project structure.
+
+## Limitations
+
+AI-generated suggestions may require modification according to the actual project implementation. Final coding, testing and verification were performed by the student.
+
+**Day 5 AI Usage Status:** Updated
 
