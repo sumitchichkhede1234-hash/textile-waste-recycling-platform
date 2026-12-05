@@ -2,9 +2,18 @@ import express from "express";
 import authRoutes from "./routes/authRoutes";
 import listingRoutes from "./routes/listingRoutes";
 import matchingRoutes from "./routes/matchingRoutes";
+import offerRoutes from "./routes/offerRoutes";
 import aiRoutes from "./routes/aiRoutes";
+import cors from "cors";
 const app = express();
 const PORT = 5000;
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  })
+);
 
 app.use(express.json());
 app.use((req, res, next) => {
@@ -15,7 +24,7 @@ app.use((req, res, next) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/listings", listingRoutes);
 app.use("/api/matches", matchingRoutes);
-
+app.use("/api/offers", offerRoutes);
 app.use("/api/ai", aiRoutes);
 
 app.get("/test", (req, res) => {

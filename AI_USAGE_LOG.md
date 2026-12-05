@@ -82,3 +82,46 @@ AI was used as a learning and development assistant to understand backend concep
 ### Day 3 Outcome
 Successfully implemented and tested the User Management and Textile Waste Listing modules with database connectivity, JWT authentication, role-based access control and CRUD operations.
 
+## Day 4 – AI Textile Analysis and Recycler Matching
+
+**Date:** 04 December 2026
+
+### Tasks Completed
+- Implemented AI-Based Textile Waste Analysis API using Gemini Vision.
+- Integrated image upload functionality using Multer.
+- Implemented image and description-based textile waste analysis.
+- Configured Gemini API integration in the backend.
+- Generated AI suggestions for textile waste category and visible condition.
+- Added preliminary analysis confidence and AI disclaimer in the response.
+- Implemented Recycler Matching API based on textile waste category and recycler location.
+- Tested AI analysis and matching APIs using Postman.
+- Verified successful Gemini Vision response with a sample textile waste image.
+- Captured screenshots as project development evidence.
+
+### APIs Developed and Tested
+1. POST `/api/ai/analyze`
+2. GET `/api/matches/:listingId`
+
+### Tools Used
+- Node.js
+- Express.js
+- TypeScript
+- Prisma ORM
+- MySQL
+- Gemini Vision API
+- Multer
+- Postman
+- ChatGPT for coding guidance, debugging, and documentation assistance
+
+### AI Usage
+AI tools were used for implementation guidance, API integration support, debugging, and documentation. Gemini Vision was integrated into the project for preliminary textile waste image analysis.
+
+### AI Limitation
+AI-generated category and visible-condition results are preliminary suggestions. Exact textile fibre composition and material properties cannot be reliably certified from an ordinary image.
+
+### Outcome
+Gemini Vision textile analysis and recycler matching functionalities were implemented and tested successfully.
+
+**Status:** Completed
+
+
