@@ -105,9 +105,19 @@ const formatStatus = (status, isHindi) => {
   return value.charAt(0).toUpperCase() + value.slice(1)
 }
 
+const drawerInputStyle = { width: '100%', marginTop: 7, padding: '12px 14px', border: '1px solid #d6e2da', borderRadius: 10, background: '#fbfdfb', color: '#173f2d', font: 'inherit', boxSizing: 'border-box' }
+const passportRowStyle = { display: 'flex', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', padding: '14px 16px', border: '1px solid #e1e9e3', borderRadius: 12, background: '#f8fbf8' }
+
 function App() {
   const [language, setLanguage] = useState('en')
   const isHindi = language === 'hi'
+
+  // Frontend prototype panels: logistics booking and batch traceability
+  const [pickupOpen, setPickupOpen] = useState(false)
+  const [passportOpen, setPassportOpen] = useState(false)
+  const [pickupStep, setPickupStep] = useState(1)
+  const [pickupDone, setPickupDone] = useState(false)
+  const [pickupForm, setPickupForm] = useState({ source: 'Factory', material: 'Cotton', quantity: '', address: '', date: '', time: '10:00 AM' })
 
   const [loginOpen, setLoginOpen] = useState(false)
   const [registerOpen, setRegisterOpen] = useState(false)
@@ -1902,6 +1912,107 @@ function App() {
       {/* TEXTILELOOP AI SCANNER */}
       <TextileScanner isHindi={isHindi} />
      
+
+      {/* CIRCULARITY TOOLS: fiber taxonomy, pickup scheduler and DPP */}
+      <section className="how-section circular-tools-section" id="circular-tools">
+        <div className="section-heading">
+          <span className="section-eyebrow">CIRCULARITY WORKSPACE</span>
+          <h2>From textile sorting to traceable recovery</h2>
+          <p>Quickly identify material streams, plan a collection, and explore batch traceability.</p>
+        </div>
+
+        <div className="how-grid">
+          <div className="how-card taxonomy-card">
+            <div className="how-icon">🧶</div>
+            <span className="card-number">COLOR-CODED FIBER TAXONOMY</span>
+            <h3>Material streams</h3>
+            <p>Accessible labels help operators and buyers recognize common textile streams at a glance.</p>
+            <div style={{display:'flex', flexWrap:'wrap', gap:10, marginTop:18}}>
+              <span style={{background:'#e3f4e9',color:'#17633c',padding:'8px 13px',borderRadius:999,fontWeight:700}}>Natural · Cotton</span>
+              <span style={{background:'#e5edff',color:'#254f9a',padding:'8px 13px',borderRadius:999,fontWeight:700}}>Synthetic · Polyester</span>
+              <span style={{background:'#f0e7fb',color:'#71429a',padding:'8px 13px',borderRadius:999,fontWeight:700}}>Blends</span>
+              <span style={{background:'#e1eff7',color:'#245c7c',padding:'8px 13px',borderRadius:999,fontWeight:700}}>Denim</span>
+              <span style={{background:'#fff0dc',color:'#8a541e',padding:'8px 13px',borderRadius:999,fontWeight:700}}>Wool · Other</span>
+            </div>
+          </div>
+
+          <div className="how-card">
+            <div className="how-icon">🚚</div>
+            <span className="card-number">PICKUP & LOGISTICS</span>
+            <h3>Schedule a collection</h3>
+            <p>Book a preferred pickup slot in a guided flow. Route tracking and circularity credits can be connected to logistics services later.</p>
+            <button className="primary-btn" onClick={() => { setPickupDone(false); setPickupStep(1); setPickupOpen(true) }}>Book a Pickup ↗</button>
+          </div>
+
+          <div className="how-card">
+            <div className="how-icon">🪪</div>
+            <span className="card-number">DIGITAL PRODUCT PASSPORT</span>
+            <h3>Explore batch traceability</h3>
+            <p>View a sample traceability record from collection and initial scan through sorting and recycled output.</p>
+            <button className="secondary-btn" onClick={() => setPassportOpen(true)}>View Sample Passport ↗</button>
+          </div>
+        </div>
+
+        <div style={{marginTop:24,padding:20,borderRadius:18,background:'#fff8ec',border:'1px solid #ead9bc',color:'#75552d'}}>
+          <strong>AI assessment note:</strong> Fiber composition percentages, button/zipper contaminant detection, and mechanical-versus-chemical pathway selection require validated model outputs. This interface presents those as planned analysis fields, not certified results.
+        </div>
+      </section>
+
+      {/* PICKUP BOOKING DRAWER */}
+      {pickupOpen && (
+        <div className="login-overlay" onClick={() => setPickupOpen(false)} style={{zIndex:1200}}>
+          <div className="login-modal" onClick={e => e.stopPropagation()} style={{maxWidth:620,width:'min(620px,94vw)',textAlign:'left'}}>
+            <button className="modal-close" onClick={() => setPickupOpen(false)} aria-label="Close">×</button>
+            <span className="section-eyebrow">PICKUP & LOGISTICS · STEP {pickupDone ? '3' : pickupStep} OF 2</span>
+            <h2 style={{marginTop:12}}>Schedule textile collection</h2>
+            {pickupDone ? (
+              <div style={{padding:18,background:'#e7f6eb',borderRadius:14,color:'#17633c'}}>
+                <h3>Pickup request prepared ✓</h3>
+                <p>Your booking details are shown as a frontend demo. No logistics provider has been notified.</p>
+                <p><strong>{pickupForm.material}</strong> · {pickupForm.quantity} kg · {pickupForm.date} · {pickupForm.time}</p>
+                <button className="primary-btn" onClick={() => setPickupOpen(false)}>Done</button>
+              </div>
+            ) : pickupStep === 1 ? (
+              <div style={{display:'grid',gap:14}}>
+                <label>Pickup source<select value={pickupForm.source} onChange={e=>setPickupForm({...pickupForm,source:e.target.value})} style={drawerInputStyle}><option>Factory</option><option>Household</option><option>Warehouse</option></select></label>
+                <label>Material stream<select value={pickupForm.material} onChange={e=>setPickupForm({...pickupForm,material:e.target.value})} style={drawerInputStyle}><option>Cotton</option><option>Polyester</option><option>Denim</option><option>Blends</option><option>Wool / Other</option></select></label>
+                <label>Approx. quantity (kg)<input type="number" min="1" value={pickupForm.quantity} onChange={e=>setPickupForm({...pickupForm,quantity:e.target.value})} placeholder="e.g. 25" style={drawerInputStyle}/></label>
+                <label>Collection address<textarea value={pickupForm.address} onChange={e=>setPickupForm({...pickupForm,address:e.target.value})} placeholder="Enter pickup address" style={{...drawerInputStyle,minHeight:80}}/></label>
+                <button className="primary-btn" disabled={!pickupForm.quantity || !pickupForm.address} onClick={()=>setPickupStep(2)}>Continue to pickup slot →</button>
+              </div>
+            ) : (
+              <div style={{display:'grid',gap:14}}>
+                <label>Preferred date<input type="date" value={pickupForm.date} onChange={e=>setPickupForm({...pickupForm,date:e.target.value})} style={drawerInputStyle}/></label>
+                <label>Preferred time<select value={pickupForm.time} onChange={e=>setPickupForm({...pickupForm,time:e.target.value})} style={drawerInputStyle}><option>10:00 AM</option><option>12:00 PM</option><option>2:00 PM</option><option>4:00 PM</option></select></label>
+                <div style={{padding:15,background:'#f0f6f2',borderRadius:12}}><strong>Pickup summary</strong><p>{pickupForm.source} · {pickupForm.material} · {pickupForm.quantity} kg</p><p>{pickupForm.address}</p><small>Live route and circularity-credit redemption are not connected in this prototype.</small></div>
+                <div style={{display:'flex',gap:10,flexWrap:'wrap'}}><button className="secondary-btn" onClick={()=>setPickupStep(1)}>← Back</button><button className="primary-btn" disabled={!pickupForm.date} onClick={()=>setPickupDone(true)}>Prepare Booking ✓</button></div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* DIGITAL PRODUCT PASSPORT DRAWER */}
+      {passportOpen && (
+        <div className="login-overlay" onClick={() => setPassportOpen(false)} style={{zIndex:1200}}>
+          <div className="login-modal" onClick={e => e.stopPropagation()} style={{maxWidth:650,width:'min(650px,94vw)',textAlign:'left'}}>
+            <button className="modal-close" onClick={() => setPassportOpen(false)} aria-label="Close">×</button>
+            <span className="section-eyebrow">DIGITAL PRODUCT PASSPORT · SAMPLE RECORD</span>
+            <h2 style={{marginTop:12}}>Batch traceability</h2>
+            <p style={{color:'#64736b'}}>Example record only—replace sample values with verified database and scan events.</p>
+            <div style={{display:'grid',gap:12,marginTop:20}}>
+              <div style={passportRowStyle}><span>Batch ID</span><strong>TL-2026-DEMO-014</strong></div>
+              <div style={passportRowStyle}><span>Collection origin</span><strong>Factory / Pune (sample)</strong></div>
+              <div style={passportRowStyle}><span>AI scan timestamp</span><strong>Awaiting linked scan record</strong></div>
+              <div style={passportRowStyle}><span>Material stream</span><strong>Cotton-rich textile · provisional</strong></div>
+              <div style={passportRowStyle}><span>Sorting & contaminants</span><strong>Not verified in sample record</strong></div>
+              <div style={passportRowStyle}><span>Recycling pathway</span><strong>Pending recycler assessment</strong></div>
+              <div style={passportRowStyle}><span>Recycled yarn output</span><strong>Awaiting processing / batch link</strong></div>
+            </div>
+            <button className="primary-btn" style={{marginTop:20}} onClick={() => setPassportOpen(false)}>Close Passport</button>
+          </div>
+        </div>
+      )}
 
       {/* ABOUT */}
       <section className="about-section" id="about">
