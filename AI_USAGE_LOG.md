@@ -171,3 +171,40 @@ AI-generated suggestions may require modification according to the actual projec
 
 **Day 5 AI Usage Status:** Updated
 
+
+# Day 6 – AI Usage Log
+
+**Project:** TextileLoop AI – Textile Waste Recycling Platform  
+**Task:** Frontend Screens Connected with Backend APIs  
+**Date:** Day 6
+
+## AI Tool Used
+ChatGPT
+
+## Purpose of AI Usage
+AI was used to assist with frontend development, React code improvements, API integration guidance, debugging, and organizing the frontend application screens.
+
+## Prompts Used
+1. Help connect React frontend screens with backend APIs.
+2. Help debug frontend errors and improve existing React code.
+3. Assist with designing and organizing dashboard screens for different user roles.
+4. Help improve CSS styling and frontend user experience.
+5. Explain Git commands for committing and pushing Day 6 work to GitHub.
+
+## AI Assistance
+- Assisted in reviewing and improving React frontend code.
+- Helped with frontend styling and screen layout.
+- Provided debugging suggestions for frontend issues.
+- Guided the process of connecting frontend screens with backend functionality.
+- Explained Git staging, commit, and push commands.
+
+## Human Contribution
+The project code was reviewed, modified, and tested by the student. AI suggestions were used as development assistance, and project decisions and implementation were handled by the student.
+
+## Outcome
+Frontend development and API integration work for Day 6 was carried out. Updated project files were prepared for GitHub commit and project documentation.
+
+## Limitations
+AI-generated suggestions may require manual verification. API integration, UI behavior, and code correctness must be tested in the local project environment.
+
+
