@@ -134,8 +134,8 @@ export default function TextileScanner({ isHindi }) {
   const conditionModelRef = useRef(null);
 
   // Teachable Machine model URL: replace this with your exported model URL.
-  const MODEL_URL = 'https://teachablemachine.withgoogle.com/models/c_XbQMhUX/';
-  const CONDITION_MODEL_URL = 'https://teachablemachine.withgoogle.com/models/8MBwJh2J2/';
+  const MODEL_URL = 'https://teachablemachine.withgoogle.com/models/Tw1ZIiMSl/';
+  const CONDITION_MODEL_URL = 'https://teachablemachine.withgoogle.com/models/8gYvx7wKl/';
   const [error, setError] = useState('');
 
   const uploadRef = useRef(null);
