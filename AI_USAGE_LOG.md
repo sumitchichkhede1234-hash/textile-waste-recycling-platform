@@ -208,3 +208,75 @@ Frontend development and API integration work for Day 6 was carried out. Updated
 AI-generated suggestions may require manual verification. API integration, UI behavior, and code correctness must be tested in the local project environment.
 
 
+
+
+# Day 7 Activity Report
+
+**Project Name:** TextileLoop AI – Textile Waste Recycling Platform
+
+**Day:** 7
+
+**Task:** AI / Automation Integration, with Prompts and Outputs Logged
+
+## 1. Objective
+To integrate AI-based textile fabric classification and damage detection models into the TextileLoop AI platform and test their predictions for textile recycling recommendations.
+
+## 2. Activities Completed
+- Created a new Fabric Classification Model using Google Teachable Machine.
+- Added 11 fabric classes: Cotton, Polyester, Denim, Wool, Silk, Linen, Nylon, Rayon, Acrylic, Blended, and Other.
+- Trained and tested the fabric classification model using textile images.
+- Exported and hosted the Fabric Model.
+- Created a new Damage Detection Model using Google Teachable Machine.
+- Added 8 condition classes: Good, Torn, Stained, Faded, Holes, Worn Out, Burnt, and Deformed.
+- Trained and tested the damage detection model using textile condition images.
+- Exported and hosted the Damage Detection Model.
+- Integrated the new Fabric Model into the existing TextileLoop AI scanner.
+- Integrated the new Damage Model into the existing scanner workflow.
+- Preserved the existing image upload and camera scanner interface.
+- Tested fabric classification and damage detection using sample textile images.
+- Used AI-assisted guidance for model development, integration, and testing.
+
+## 3. AI Model Details
+
+**Fabric Classification Model**
+
+Model URL: https://teachablemachine.withgoogle.com/models/Tw1ZIiMSl/
+
+Purpose: To identify the fabric type from an uploaded textile image.
+
+**Damage Detection Model**
+
+Model URL: https://teachablemachine.withgoogle.com/models/8gYvx7wKl/
+
+Purpose: To identify the condition of textile material and detect visible damage.
+
+## 4. Testing Results
+
+| Test Image | Expected Prediction | Reported Confidence |
+|---|---|---|
+| Denim Fabric | Denim | 99.5% |
+| Torn Textile | Torn | 79% |
+| Stained Textile | Stained | 76% |
+
+The models successfully identified the reported sample images. Further testing with varied real textile images is required to evaluate overall model performance.
+
+## 5. Technology Used
+- Google Teachable Machine
+- TensorFlow.js
+- React
+- JavaScript
+- AI Image Classification
+- AI-assisted development and testing
+- Git and GitHub
+
+## 6. Outcome
+Two new hosted AI models were created and integrated into the TextileLoop AI scanner workflow. Fabric classification and textile condition detection were tested using sample images. The AI scanner provides an additional feature to support textile identification and recycling recommendations.
+
+## 7. Future Scope
+- Improve model performance using a larger and more diverse dataset.
+- Test hybrid predictions combining fabric type and textile condition.
+- Improve recycling recommendations based on fabric and damage.
+- Continue testing with real textile waste images.
+
+
+
