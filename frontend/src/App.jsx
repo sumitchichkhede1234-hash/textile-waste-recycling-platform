@@ -1,9 +1,9 @@
-
+import TextileChatbot from "./TextileChatbot.jsx";
 import TextileScanner from './TextileScanner.jsx';
 import { useState, useEffect, useCallback } from 'react'
 import './App.css'
 
-const API = 'http://localhost:5000/api'
+const API = 'https://textile-waste-recycling-platform.onrender.com/api'
 
 const emptyStats = {
   totalListings: 0,
@@ -937,6 +937,7 @@ function App() {
             <p>
               {dashboard?.description || t.dashboardWelcome}
             </p>
+            <TextileChatbot />
           </div>
 
           {/* FACTORY STATISTICS */}
@@ -1605,6 +1606,7 @@ function App() {
           </button>
         </div>
       </nav>
+      <TextileChatbot />
 
       {/* HERO */}
       <section className="hero-section" id="home">
@@ -1724,7 +1726,12 @@ function App() {
         </div>
       </section>
 
-      {/* TEXTILE RECYCLING IMAGE SECTION */}
+      {/* TEXTILELOOP AI SCANNER */}
+      <TextileScanner isHindi={isHindi} />
+     
+
+
+            {/* TEXTILE RECYCLING IMAGE SECTION */}
       <section className="how-section" id="textile-recycling">
         <div className="section-heading">
           <span className="section-eyebrow">
@@ -1909,10 +1916,6 @@ function App() {
         </div>
       </section>
 
-      {/* TEXTILELOOP AI SCANNER */}
-      <TextileScanner isHindi={isHindi} />
-     
-
       {/* CIRCULARITY TOOLS: fiber taxonomy, pickup scheduler and DPP */}
       <section className="how-section circular-tools-section" id="circular-tools">
         <div className="section-heading">
@@ -2087,9 +2090,18 @@ function App() {
           onClick={() => setLoginOpen(false)}
         >
           <div
-            className="login-modal"
+            className="login-modal auth-split-modal"
             onClick={(e) => e.stopPropagation()}
           >
+            <aside className="auth-brand-panel">
+              <div className="auth-brand"><span className="auth-brand-mark">♻</span> TextileLoop <strong>AI</strong></div>
+              <span className="auth-brand-pill">♻ {isHindi ? 'AI आधारित टेक्सटाइल रिसाइकलिंग' : 'AI-POWERED TEXTILE RECYCLING'}</span>
+              <h1>{isHindi ? <>कपड़े के कचरे को<br/><em>नई ज़िंदगी दें।</em></> : <>Give Textile Waste<br/><em>A Second Life.</em></>}</h1>
+              <p>{isHindi ? 'फैक्ट्रियों, खरीदारों और रिसाइकलरों को स्मार्ट पुनर्चक्रण के लिए जोड़ें।' : 'Connect factories, buyers and recyclers for a smarter, more sustainable textile future.'}</p>
+              <div className="auth-brand-feature"><span>✦</span><div><b>AI TEXTILE ANALYZER</b><small>{isHindi ? 'कपड़े की पहचान और पुनर्चक्रण सुझाव' : 'Classify fabric and discover recycling options'}</small></div><strong>LIVE</strong></div>
+              <small className="auth-brand-copyright">© 2026 TextileLoop AI · Circular Economy</small>
+            </aside>
+            <section className="auth-form-panel">
             <button
               className="login-close"
               type="button"
@@ -2138,6 +2150,8 @@ function App() {
                 {t.createAccount}
               </button>
             </p>
+            <div className="auth-secure-note">♧ {isHindi ? 'आपके TextileLoop AI कार्यक्षेत्र तक सुरक्षित पहुँच' : 'Secure access to your TextileLoop AI workspace'}</div>
+            </section>
           </div>
         </div>
       )}
@@ -2149,9 +2163,18 @@ function App() {
           onClick={() => setRegisterOpen(false)}
         >
           <div
-            className="login-modal"
+            className="login-modal auth-split-modal"
             onClick={(e) => e.stopPropagation()}
           >
+            <aside className="auth-brand-panel">
+              <div className="auth-brand"><span className="auth-brand-mark">♻</span> TextileLoop <strong>AI</strong></div>
+              <span className="auth-brand-pill">♻ {isHindi ? 'AI आधारित टेक्सटाइल रिसाइकलिंग' : 'AI-POWERED TEXTILE RECYCLING'}</span>
+              <h1>{isHindi ? <>कपड़े के कचरे को<br/><em>नई ज़िंदगी दें।</em></> : <>Give Textile Waste<br/><em>A Second Life.</em></>}</h1>
+              <p>{isHindi ? 'हमारे टिकाऊ कपड़ा विनिमय प्लेटफॉर्म से जुड़ें।' : 'Join a sustainable textile exchange platform built to connect and empower.'}</p>
+              <div className="auth-brand-feature"><span>✦</span><div><b>TEXTILELOOP AI WORKSPACE</b><small>{isHindi ? 'फैक्ट्री · खरीदार · रिसाइकलर' : 'Factory · Buyer · Recycler'}</small></div><strong>JOIN</strong></div>
+              <small className="auth-brand-copyright">© 2026 TextileLoop AI · Circular Economy</small>
+            </aside>
+            <section className="auth-form-panel">
             <button
               className="login-close"
               type="button"
@@ -2253,6 +2276,8 @@ function App() {
                 {t.loginHere}
               </button>
             </p>
+            <div className="auth-secure-note">♧ {isHindi ? 'आपके TextileLoop AI कार्यक्षेत्र तक सुरक्षित पहुँच' : 'Secure access to your TextileLoop AI workspace'}</div>
+            </section>
           </div>
         </div>
       )}

@@ -3123,3 +3123,36 @@ footer a:hover { color: #fff; }
   .nav-links { gap: 14px; }
   .primary-btn, .secondary-btn { width: 100%; }
 }
+
+
+/* TextileLoop AI split-screen Login / Register redesign */
+.login-overlay { padding: 24px; background: rgba(31, 18, 35, .48); backdrop-filter: blur(7px); }
+.login-modal.auth-split-modal { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(390px, .88fr); width: min(1100px, 96vw); max-width: 1100px; min-height: 610px; padding: 0; overflow: hidden; border-radius: 25px; background: #fff; box-shadow: 0 28px 90px rgba(32, 19, 38, .25); }
+.auth-brand-panel { position: relative; display: flex; flex-direction: column; justify-content: flex-start; padding: 42px 48px 28px; color: #fff; background: linear-gradient(145deg, #693c60 0%, #a05b81 54%, #bd7899 100%); }
+.auth-brand { display: flex; align-items: center; gap: 9px; font-size: 22px; font-weight: 800; letter-spacing: -.04em; }
+.auth-brand strong { color: #f8dce9; }
+.auth-brand-mark { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.24); font-size: 24px; }
+.auth-brand-pill { align-self: flex-start; margin-top: 20px; padding: 10px 15px; border-radius: 24px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); font-size: 10px; font-weight: 800; letter-spacing: .13em; }
+.auth-brand-panel h1 { margin: 45px 0 18px; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(42px, 5vw, 65px); line-height: 1.08; letter-spacing: -.055em; font-weight: 500; }
+.auth-brand-panel h1 em { color: #f8dce9; font-style: normal; }
+.auth-brand-panel > p { max-width: 460px; font-size: 15px; line-height: 1.8; color: rgba(255,255,255,.84); }
+.auth-brand-feature { display: flex; align-items: center; gap: 14px; margin-top: auto; padding: 17px; border-radius: 16px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); }
+.auth-brand-feature > span { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,.16); font-size: 20px; }
+.auth-brand-feature div { display: flex; flex-direction: column; gap: 5px; }
+.auth-brand-feature b { font-size: 11px; letter-spacing: .05em; }
+.auth-brand-feature small { color: rgba(255,255,255,.75); font-size: 11px; }
+.auth-brand-feature > strong { margin-left: auto; font-size: 10px; color: #fbe1ef; }
+.auth-brand-copyright { margin-top: 16px; color: rgba(255,255,255,.7); font-size: 10px; }
+.auth-form-panel { position: relative; display: flex; flex-direction: column; justify-content: center; padding: 48px 50px 35px; background: #fffafd; }
+.auth-form-panel h2 { margin: 10px 0; color: #352a35; font-family: Georgia, 'Times New Roman', serif; font-size: 36px; letter-spacing: -.04em; }
+.auth-form-panel > p { color: #827783; font-size: 13px; line-height: 1.6; margin-bottom: 25px; }
+.auth-form-panel form { display: flex; flex-direction: column; gap: 14px; }
+.auth-form-panel form input, .auth-form-panel form select { width: 100%; min-height: 50px; padding: 13px 15px; border: 1px solid #e6dce5; border-radius: 11px; background: #fff; color: #352a35; font: inherit; box-sizing: border-box; }
+.auth-form-panel form input:focus, .auth-form-panel form select:focus { outline: 3px solid rgba(160,91,129,.13); border-color: #a05b81; }
+.auth-form-panel form button { min-height: 52px; border: 0; border-radius: 11px; color: #fff; background: linear-gradient(100deg, #754666, #a05b81); font-weight: 750; box-shadow: 0 8px 20px rgba(125,67,103,.18); cursor: pointer; }
+.auth-form-panel form button:hover { filter: brightness(1.05); transform: translateY(-1px); }
+.auth-form-panel .modal-switch { margin-top: 24px; text-align: center; font-size: 12px; color: #807580; }
+.auth-form-panel .modal-switch button { border: 0; background: transparent; color: #8c4c73; font-weight: 800; cursor: pointer; }
+.auth-form-panel .login-close { top: 18px; right: 18px; color: #806d7d; background: #f6edf4; border-radius: 50%; }
+.auth-secure-note { margin-top: auto; padding-top: 25px; text-align: center; color: #917f8e; font-size: 11px; }
+@media (max-width: 760px) { .login-overlay { padding: 12px; align-items: flex-start; overflow-y: auto; } .login-modal.auth-split-modal { grid-template-columns: 1fr; width: min(540px, 96vw); min-height: 0; margin: auto; } .auth-brand-panel { padding: 25px 25px 20px; } .auth-brand-panel h1 { margin: 25px 0 10px; font-size: 38px; } .auth-brand-panel > p { font-size: 12px; } .auth-brand-feature { margin-top: 20px; } .auth-brand-copyright { display: none; } .auth-form-panel { padding: 35px 25px 25px; } .auth-form-panel h2 { font-size: 30px; } }
