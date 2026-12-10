@@ -3156,3 +3156,9 @@ footer a:hover { color: #fff; }
 .auth-form-panel .login-close { top: 18px; right: 18px; color: #806d7d; background: #f6edf4; border-radius: 50%; }
 .auth-secure-note { margin-top: auto; padding-top: 25px; text-align: center; color: #917f8e; font-size: 11px; }
 @media (max-width: 760px) { .login-overlay { padding: 12px; align-items: flex-start; overflow-y: auto; } .login-modal.auth-split-modal { grid-template-columns: 1fr; width: min(540px, 96vw); min-height: 0; margin: auto; } .auth-brand-panel { padding: 25px 25px 20px; } .auth-brand-panel h1 { margin: 25px 0 10px; font-size: 38px; } .auth-brand-panel > p { font-size: 12px; } .auth-brand-feature { margin-top: 20px; } .auth-brand-copyright { display: none; } .auth-form-panel { padding: 35px 25px 25px; } .auth-form-panel h2 { font-size: 30px; } }
+.seo-textile-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
