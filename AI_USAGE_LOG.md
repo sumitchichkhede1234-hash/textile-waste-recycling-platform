@@ -278,5 +278,193 @@ Two new hosted AI models were created and integrated into the TextileLoop AI sca
 - Improve recycling recommendations based on fabric and damage.
 - Continue testing with real textile waste images.
 
+# DAY 8 – AI USAGE & TESTING LOG
+## TextileLoop AI – Textile Waste Recycling Platform
+
+**Project Name:** TextileLoop AI  
+**Project Type:** AI-Based Textile Waste Recycling Platform  
+**Day:** 8  
+**Activity:** Testing, Debugging and Bug Fixing
+
+---
+
+## 1. Objective
+
+The objective of Day 8 was to test the developed TextileLoop AI web application, identify functional errors, resolve issues, and verify the working status of the main application modules.
+
+AI tools were used to assist with debugging, error analysis, and test case preparation.
+
+## 2. AI Tools Used
+
+| AI Tool | Purpose |
+|---|---|
+| ChatGPT | Debugging, test case preparation, error analysis |
+| Google Gemini | AI-based suggestions and assistance |
+| Groq API | Testing chatbot functionality |
+
+## 3. Testing Activities
+
+| Sr. No. | Module | Testing Activity | Result |
+|---|---|---|---|
+| 1 | User Registration | Tested new user registration | Passed |
+| 2 | User Login | Tested login with registered account | Passed |
+| 3 | Backend API | Verified API requests and responses | Passed |
+| 4 | Database | Checked database connectivity through application functionality | Passed after configuration fixes |
+| 5 | AI Chatbot | Tested chatbot endpoint and responses | Working |
+| 6 | Frontend | Verified application screens and API connectivity | Working |
+| 7 | Deployment | Checked deployed backend availability | Passed |
+
+## 4. AI Prompts Used
+
+**Prompt 1:**
+
+"Help me prepare test cases for my TextileLoop AI textile waste recycling platform, including registration, login, chatbot, API, and database testing."
+
+**Prompt 2:**
+
+"Analyze the following backend error logs and identify the cause of the registration and login failures."
+
+**Prompt 3:**
+
+"My Prisma database connection is failing on Render. Help me debug the connection pool error and deployment configuration."
+
+**Prompt 4:**
+
+"Help me identify the cause of the JWT_SECRET missing error during login and resolve the authentication issue."
+
+**Prompt 5:**
+
+"My AI chatbot is returning an API authentication error. Help me debug the Groq API configuration."
+
+## 5. Bugs Identified and Resolved
+
+| Bug / Issue | Resolution |
+|---|---|
+| Database connection pool error | Database configuration and connection troubleshooting |
+| Invalid database connection URL | Corrected deployment database configuration |
+| Missing JWT_SECRET | Configured JWT secret in environment variables |
+| Groq API invalid key | Reviewed API key configuration |
+| Backend deployment errors | Reviewed Render logs and deployment configuration |
+
+## 6. Testing Outcome
+
+The following application functions were verified:
+
+- User registration
+- User login
+- Database operations through authentication
+- Backend API connectivity
+- AI chatbot endpoint
+- Live backend deployment
+
+The application was tested after configuration changes and the main functionality was confirmed to be working.
+
+## 7. Conclusion
+
+Day 8 focused on application testing, error identification, and debugging.
+
+AI tools assisted in analyzing technical errors and preparing testing documentation. After resolving the identified configuration issues, the main application functions were tested successfully.
+
+**Status: Testing and debugging completed.**
+
+**Submitted as part of Day 8 project documentation.**
+
+# FINAL AI USAGE LOG
+
+## TextileLoop AI – Textile Waste Recycling Platform
+
+**Project Name:** TextileLoop AI
+**Project Type:** AI-Based Textile Waste Recycling Platform
+**Development Period:** 10 Working Days
+**Log Submission:** Day 9
+**Purpose:** Documentation of AI assistance used during project development, debugging, deployment, and testing.
+
+---
+
+## 1. Objective of AI Usage
+
+AI tools were used during the development of TextileLoop AI to support coding, debugging, deployment configuration, and documentation.
+
+The objective was to improve development efficiency, identify technical errors, and assist in building a functional web-based textile waste recycling platform.
+
+## 2. AI Tools Used
+
+| AI Tool       | Purpose                                                                 |
+| ------------- | ----------------------------------------------------------------------- |
+| ChatGPT       | Coding assistance, debugging, deployment troubleshooting, documentation |
+| Google Gemini | AI-based assistance and experimentation                                 |
+| Groq API      | AI chatbot integration and conversational responses                     |
+
+## 3. AI Usage Log
+
+| Sr. No. | Development Task          | Prompt / AI Assistance                                                            | Output / Result                                              | Verification                                         |
+| ------- | ------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------ | ---------------------------------------------------- |
+| 1       | Backend Development       | Assistance with backend setup and API implementation                              | Backend routes and API structure                             | API testing                                          |
+| 2       | Authentication            | Assistance with registration and login errors                                     | Authentication debugging guidance                            | Register and login tested                            |
+| 3       | Database Connection       | Help identifying Prisma and MySQL connection issues                               | Database configuration troubleshooting                       | Registration and login tested after configuration    |
+| 4       | Environment Configuration | Help configuring deployment environment variables                                 | Guidance for DB credentials and JWT secret configuration     | Deployment logs checked                              |
+| 5       | Deployment                | Assistance with deploying Node.js backend on Render                               | Deployment troubleshooting and configuration                 | Live backend URL verified                            |
+| 6       | AI Chatbot Integration    | Help troubleshooting Groq API authentication                                      | API key error identified and configuration guidance provided | Chatbot endpoint tested                              |
+| 7       | Gemini Configuration      | Assistance identifying missing Gemini API key                                     | Missing environment variable identified                      | Configuration reviewed                               |
+| 8       | Testing and Debugging     | Assistance in interpreting server logs and errors                                 | Error identification and debugging suggestions               | Register, login and application functionality tested |
+| 9       | Documentation             | Assistance in preparing project README, testing report and AI usage documentation | Documentation structure and content                          | Final documentation review                           |
+
+## 4. Sample AI Prompts Used
+
+**Prompt 1: Backend Deployment**
+
+"Help me deploy my Node.js and Prisma backend on Render and identify the environment variables required for deployment."
+
+**Prompt 2: Database Debugging**
+
+"Analyze this Prisma MySQL connection error and help me identify why registration and login are failing."
+
+**Prompt 3: Authentication Debugging**
+
+"My login API is returning an internal server error. Analyze the logs and help me resolve the JWT_SECRET configuration issue."
+
+**Prompt 4: AI Chatbot Integration**
+
+"My AI chatbot is returning a 401 Invalid API Key error. Help me troubleshoot the Groq API configuration."
+
+**Prompt 5: Final Testing**
+
+"Help me prepare a testing report and verify the main functionality of my textile waste recycling platform."
+
+## 5. Human Verification and Contribution
+
+AI assistance was used as a supporting development tool.
+
+The developer performed the following activities:
+
+- Reviewed the AI-generated suggestions.
+- Implemented and configured the application.
+- Managed database and environment configurations.
+- Tested registration and login functionality.
+- Checked backend deployment logs.
+- Verified application functionality after resolving errors.
+- Reviewed the final implementation before submission.
+
+## 6. Limitations of AI Usage
+
+- AI-generated suggestions may require modification according to the project structure.
+- API keys and credentials must be configured securely by the developer.
+- AI-generated code cannot be considered correct without testing.
+- Deployment and database errors require actual environment verification.
+- AI assistance does not replace developer responsibility for implementation and validation.
+
+## 7. Final Outcome
+
+AI assistance contributed to debugging, backend deployment, API configuration, chatbot troubleshooting, and documentation preparation.
+
+The TextileLoop AI platform was deployed on Render, and registration, login, and the application's main functionality were tested successfully by the developer.
+
+## 8. Conclusion
+
+AI tools were used responsibly as development and debugging assistants throughout the project.
+
+The final application implementation, configuration, testing, and verification were carried out by the developer. AI assistance improved problem-solving efficiency and supported the successful development and deployment of TextileLoop AI.
+
+**Submitted as part of Day 9 project documentation.**
 
 
