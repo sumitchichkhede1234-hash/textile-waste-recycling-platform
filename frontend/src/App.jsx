@@ -286,7 +286,28 @@ function App() {
     recyclingSupport: isHindi ? 'पुनर्चक्रण सहायता' : 'Recycling Support',
 
     mission: isHindi ? 'हमारा उद्देश्य' : 'OUR PROJECT & MISSION',
+        // SEO TEXTILE RECYCLING SECTION
 
+    seoEyebrow: isHindi
+      ? 'टिकाऊ कपड़ा उद्योग का भविष्य'
+      : 'SUSTAINABLE TEXTILE FUTURE',
+
+    seoTitle: isHindi
+      ? 'भारत में कपड़ा अपशिष्ट पुनर्चक्रण'
+      : 'Textile Waste Recycling in India',
+
+    seoDescription: isHindi
+      ? 'TextileLoop AI एक AI आधारित कपड़ा अपशिष्ट पुनर्चक्रण प्लेटफॉर्म है, जो कपड़ा कारखानों, रिसाइकलर और खरीदारों को जोड़ता है। कपड़े के अपशिष्ट की पहचान करें, उसके पुनः उपयोग के अवसर खोजें और पुनर्चक्रण भागीदारों से जुड़ें।'
+      : 'TextileLoop AI is an AI-assisted textile waste recycling platform designed to connect textile factories, recyclers and buyers. Discover textile waste materials, explore fabric reuse opportunities and connect with recycling partners.',
+
+    seoDescription2: isHindi
+      ? 'कपास, पॉलिएस्टर और मिश्रित कपड़ों के पुनः उपयोग और पुनर्चक्रण के अवसर खोजें तथा एक टिकाऊ चक्रीय अर्थव्यवस्था को बढ़ावा दें।'
+      : 'Explore reuse and recycling opportunities for cotton, polyester and blended fabrics while supporting a sustainable circular economy.',
+
+    seoTag1: isHindi ? 'कपड़ा अपशिष्ट पुनर्चक्रण' : 'Textile Waste Recycling',
+    seoTag2: isHindi ? 'कपड़े का पुनः उपयोग' : 'Fabric Reuse',
+    seoTag3: isHindi ? 'AI कपड़ा स्कैनर' : 'AI Textile Scanner',
+    seoTag4: isHindi ? 'पुनर्चक्रण मार्केटप्लेस' : 'Recycling Marketplace',
     aboutTitle: isHindi
       ? <>कपड़े के कचरे को बदलें<br /><span>भविष्य के संसाधनों में।</span></>
       : <>Turning textile waste into<br /><span>tomorrow's resources.</span></>,
@@ -1813,6 +1834,24 @@ function App() {
           </div>
         </div>
       </section>
+      <section className="seo-textile-section">
+  <div className="seo-textile-content">
+    <span className="seo-textile-label">{t.seoEyebrow}</span>
+
+    <h2>{t.seoTitle}</h2>
+
+    <p>{t.seoDescription}</p>
+
+    <p>{t.seoDescription2}</p>
+
+    <div className="seo-textile-tags">
+      <span>{t.seoTag1}</span>
+      <span>{t.seoTag2}</span>
+      <span>{t.seoTag3}</span>
+      <span>{t.seoTag4}</span>
+    </div>
+  </div>
+</section>
 
       {/* HOW IT WORKS */}
       <section className="how-section" id="features">
