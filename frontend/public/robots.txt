@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://textile-waste-recycling-platform.vercel.app/sitemap.xml
