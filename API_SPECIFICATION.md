@@ -8,7 +8,7 @@ AI-Based Textile Waste Recycling Exchange Platform
 
 The backend APIs will allow users to register, log in, manage textile waste listings, analyze waste using AI, find suitable recyclers, and submit offers.
 
-Base URL: `http://localhost:5000/api`
+Base URL: `https://textile-waste-recycling-platform.onrender.com/api`
 
 ## 3. API Endpoints
 

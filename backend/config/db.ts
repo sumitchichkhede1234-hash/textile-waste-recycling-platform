@@ -1,24 +1,29 @@
+
 import "dotenv/config";
 
 import { PrismaMariaDb } from "@prisma/adapter-mariadb";
 import { PrismaClient } from "../generated/prisma/client";
 
-// Read database password
+const mysqlUrl = process.env.MYSQL_PUBLIC_URL;
 const dbPassword = process.env.DB_PASSWORD;
 
-if (!dbPassword) {
-  throw new Error("DB_PASSWORD is missing in .env file");
+if (!mysqlUrl) {
+  throw new Error("MYSQL_PUBLIC_URL is missing");
 }
 
-// Create database adapter
+if (!dbPassword) {
+  throw new Error("DB_PASSWORD is missing");
+}
+
+const connectionUrl = new URL(mysqlUrl);
+
 const adapter = new PrismaMariaDb({
-  host: "localhost",
-  port: 3306,
-  user: "root",
+  host: connectionUrl.hostname,
+  port: Number(connectionUrl.port || 3306),
+  user: decodeURIComponent(connectionUrl.username),
   password: dbPassword,
-  database: "textile_recycling_db",
+  database: connectionUrl.pathname.replace(/^\/+/, ""),
   connectionLimit: 5,
 });
 
-// Create Prisma Client
 export const prisma = new PrismaClient({ adapter });
